@@ -26,7 +26,8 @@ function uncalledBet(players) {
  */
 function buildPots(players) {
   const active = players.filter((p) => !p.folded);
-  const levels = [...new Set(active.map((p) => p.totalBet))].filter((l) => l > 0).sort((a, b) => a - b);
+  // Il livello 0 va tenuto: se i bui lasciano il tavolo può vincere chi non ha ancora puntato
+  const levels = [...new Set(active.map((p) => p.totalBet))].sort((a, b) => a - b);
   const pots = levels.map((level, i) => {
     const previous = levels[i - 1] ?? 0;
     // L'ultimo piatto raccoglie anche quanto puntato oltre il livello da chi poi ha abbandonato
@@ -36,7 +37,7 @@ function buildPots(players) {
       eligible: active.filter((p) => p.totalBet >= level).map((p) => p.id),
     };
   });
-  return pots;
+  return pots.filter((pot) => pot.amount > 0);
 }
 
 module.exports = { uncalledBet, buildPots };

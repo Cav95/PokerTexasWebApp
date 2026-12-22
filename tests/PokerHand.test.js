@@ -184,6 +184,14 @@ test('chi abbandona il tavolo fuori turno viene ritirato e il turno non cambia',
   assert.deepEqual(hand.result.winners, [{ id: 'b', amount: 250 }]);
 });
 
+test('se i due bui lasciano il tavolo, il piatto va a chi resta anche se non ha puntato', () => {
+  const hand = createHand([1000, 1000, 1000]);
+  hand.forceFold('a');
+  hand.forceFold('b');
+  assert.deepEqual(hand.result.winners, [{ id: 'c', amount: 150 }]);
+  assert.deepEqual(chipsOf(hand), { a: 950, b: 900, c: 1150 });
+});
+
 test('i piatti contano le fiches di chi ha abbandonato', () => {
   const players = [
     { id: 'a', totalBet: 500, folded: true },
