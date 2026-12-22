@@ -1,7 +1,7 @@
 services:
   app:
     build: .
-    container_name: nome-programma
+    container_name: poker-texas
     restart: unless-stopped
     env_file: .env
     environment:

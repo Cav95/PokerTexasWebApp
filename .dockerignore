@@ -6,3 +6,4 @@ data
 tests
 docs
 *.md
+.github

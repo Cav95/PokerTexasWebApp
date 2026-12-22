@@ -5,8 +5,8 @@ ENV NODE_ENV=production
 WORKDIR /app
 
 # Installazione dipendenze in fase di build: il container non scarica nulla all'avvio
-COPY package.json package-lock.json* ./
-RUN npm ci --omit=dev || npm install --omit=dev
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev
 
 COPY src ./src
 COPY public ./public
