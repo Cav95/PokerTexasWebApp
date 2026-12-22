@@ -82,6 +82,31 @@ class JsonRepository {
   }
 
   /**
+   * Cerca un documento e lo aggiorna, o lo crea se manca, in un'unica operazione in coda:
+   * con lettura e scrittura separate due richieste simultanee si sovrascriverebbero.
+   * @param {(item: object) => boolean} matches
+   * @param {(current: object|null) => object} build Restituisce i campi (già validati) da salvare.
+   * @returns {Promise<object>} Il documento salvato.
+   */
+  async upsert(matches, build) {
+    return this.#mutate((items) => {
+      const now = new Date().toISOString();
+      const index = items.findIndex(matches);
+      const current = index === -1 ? null : items[index];
+      const doc = {
+        ...current,
+        ...build(current),
+        id: current?.id ?? crypto.randomUUID(),
+        createdAt: current?.createdAt ?? now,
+        updatedAt: now,
+      };
+      if (current) items[index] = doc;
+      else items.push(doc);
+      return doc;
+    });
+  }
+
+  /**
    * Elimina un documento.
    * @param {string} id
    * @returns {Promise<boolean>} true se il documento è stato eliminato.
