@@ -90,7 +90,7 @@ Le regole marcate **OBBLIGATORIO** non sono negoziabili: se una richiesta le vio
 - **OOP**: usare classi ES6 per model, servizi e repository.
 - **DRY**: non duplicare codice; estrarre la logica comune in servizi, middleware o utility.
 - **Stile**: usare ESLint e Prettier con la configurazione del progetto; `const`/`let` (mai `var`); `async/await` per l'I/O.
-- **Lingua**: [DA DEFINIRE — es. codice in inglese, commenti e testi dell'interfaccia in italiano].
+- **Lingua**: codice in inglese; commenti, testi dell'interfaccia e manuali in italiano.
 
 ---
 
