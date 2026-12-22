@@ -1,0 +1,15 @@
+services:
+  app:
+    build: .
+    container_name: nome-programma
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      # Dentro il container l'app ascolta sempre su 3000 e usa /app/data;
+      # PORT nel file .env sceglie solo la porta esposta sull'host.
+      - PORT=3000
+      - DATA_DIR=/app/data
+    ports:
+      - "${PORT:-3000}:3000"
+    volumes:
+      - ./data:/app/data

@@ -1,0 +1,19 @@
+# Dipendenze
+node_modules/
+
+# Configurazione locale e segreti
+.env
+
+# Dati reali del database JSON (si mantiene solo la cartella)
+data/*
+!data/.gitkeep
+
+# Log e file temporanei
+logs/
+*.log
+*.tmp
+
+# Sistema operativo / editor
+.DS_Store
+Thumbs.db
+.vscode/
