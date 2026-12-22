@@ -1,0 +1,554 @@
+:root {
+  --felt: #0f6b3f;
+  --felt-edge: #0a4a2b;
+  --room: #22262b;
+  --surface: #f6ecdb;
+  --wood: #dcba85;
+  --ink: #241c12;
+  --muted: #66583f;
+  --accent: #1f4fa3;
+  --danger: #a8281f;
+  --gold: #ffd257;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font:
+    16px/1.5 system-ui,
+    'Segoe UI',
+    sans-serif;
+  color: var(--ink);
+  background: var(--surface);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0 0 0.6rem;
+}
+
+h1 {
+  font-size: 1.7rem;
+}
+
+a {
+  color: var(--accent);
+}
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--ink);
+}
+
+/* Elementi comuni */
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1.5rem;
+  padding: 0.5rem 1.25rem;
+  background: var(--wood);
+}
+
+.topbar p {
+  margin: 0;
+}
+
+.topbar nav,
+.user {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.topbar a {
+  color: var(--ink);
+}
+
+.user {
+  margin-left: auto;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.55rem 1.1rem;
+  font: inherit;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+  background: #fff;
+  border: 1px solid #8a7550;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.button:hover:not(:disabled) {
+  filter: brightness(0.93);
+}
+
+.button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.button.primary {
+  color: #fff;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.button.danger {
+  color: #fff;
+  background: var(--danger);
+  border-color: var(--danger);
+}
+
+.button.quiet {
+  background: transparent;
+}
+
+.panel {
+  padding: 1.1rem;
+  background: #fff;
+  border: 1px solid #dccdb0;
+  border-radius: 10px;
+}
+
+.hint {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+form.panel {
+  display: grid;
+  gap: 0.4rem;
+}
+
+form.panel .button {
+  margin-top: 0.6rem;
+}
+
+label {
+  font-weight: 600;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 0.5rem;
+  font: inherit;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid #8a7550;
+  border-radius: 6px;
+}
+
+.message {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  z-index: 10;
+  max-width: 90vw;
+  padding: 0.7rem 1.2rem;
+  color: #fff;
+  background: var(--ink);
+  border-radius: 8px;
+  transform: translateX(-50%);
+}
+
+dialog {
+  max-width: 26rem;
+  padding: 1.5rem;
+  border: 0;
+  border-radius: 12px;
+}
+
+dialog::backdrop {
+  background: rgb(0 0 0 / 55%);
+}
+
+menu {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  margin: 1rem 0 0;
+  padding: 0;
+}
+
+/* Accesso, lobby, statistiche e regole */
+
+.login {
+  width: min(24rem, 90vw);
+  margin: 0 auto;
+  padding-top: 10vh;
+  text-align: center;
+}
+
+.login form {
+  margin: 1.5rem 0;
+  text-align: left;
+}
+
+.lobby {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr);
+  gap: 2rem;
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem;
+}
+
+.tables {
+  display: grid;
+  gap: 0.8rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.table-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.table-item h3,
+.table-item p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.narrow {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3rem;
+}
+
+.statistics {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.7rem 1.5rem;
+}
+
+.statistics dd {
+  margin: 0;
+  font-weight: 700;
+  text-align: right;
+}
+
+.rules h2 {
+  margin-top: 1.6rem;
+}
+
+.rules dt {
+  font-weight: 700;
+}
+
+.rules dd {
+  margin: 0 0 0.5rem;
+}
+
+/* Tavolo da gioco */
+
+.page-table {
+  display: flex;
+  flex-direction: column;
+  background: var(--room);
+}
+
+.game {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.felt {
+  --card-width: clamp(36px, min(5vw, 8vh), 66px);
+
+  display: grid;
+  flex: 1;
+  grid-template:
+    '. top .' auto
+    'left board right' 1fr
+    '. bottom .' auto / minmax(9rem, 1fr) minmax(0, 2.4fr) minmax(9rem, 1fr);
+  gap: 0.8rem;
+  align-items: center;
+  justify-items: center;
+  margin: 1rem;
+  padding: 1rem;
+  background: radial-gradient(var(--felt), var(--felt-edge));
+  border: 12px solid #5b3d1e;
+  border-radius: 110px;
+}
+
+.board {
+  grid-area: board;
+  color: #fff;
+  text-align: center;
+}
+
+.status {
+  min-height: 1.6em;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.cards {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+}
+
+.card {
+  width: var(--card-width);
+  height: auto;
+  border-radius: 5px;
+}
+
+.community {
+  --card-width: clamp(44px, min(6.5vw, 11vh), 84px);
+
+  min-height: calc(var(--card-width) * 1.42);
+}
+
+.card.winning {
+  box-shadow: 0 0 0 3px var(--gold);
+}
+
+.pot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-top: 0.8rem;
+}
+
+.player {
+  position: relative;
+  width: 11.5rem;
+  max-width: 100%;
+  padding: 0.6rem;
+  text-align: center;
+  background: var(--surface);
+  border: 3px solid transparent;
+  border-radius: 12px;
+}
+
+.player p {
+  margin: 0;
+  line-height: 1.35;
+}
+
+.player.top {
+  grid-area: top;
+}
+
+/* Sopra e sotto il pannello è orizzontale: così il tavolo sta anche negli schermi bassi */
+.player.top:not(.empty-seat),
+.player.bottom {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 0.8rem;
+  align-content: center;
+  width: 20rem;
+}
+
+.player.top .cards,
+.player.bottom .cards {
+  grid-row: 1 / span 5;
+  align-items: center;
+}
+
+.player.left {
+  grid-area: left;
+}
+
+.player.right {
+  grid-area: right;
+}
+
+.player.bottom {
+  --card-width: clamp(46px, min(6vw, 10vh), 76px);
+
+  grid-area: bottom;
+}
+
+.player.turn {
+  border-color: var(--gold);
+  box-shadow: 0 0 18px var(--gold);
+}
+
+.player.winner {
+  border-color: var(--gold);
+}
+
+.player.out .cards {
+  opacity: 0.4;
+}
+
+.empty-seat {
+  padding: 1.5rem 0.6rem;
+  color: #fff;
+  background: rgb(0 0 0 / 25%);
+  border: 2px dashed rgb(255 255 255 / 60%);
+}
+
+.avatar {
+  width: calc(var(--card-width) * 1.3);
+  height: auto;
+}
+
+.name {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.role {
+  margin-left: 0.4rem;
+  padding: 0 0.4rem;
+  font-size: 0.8rem;
+  color: #fff;
+  text-decoration: none;
+  background: var(--accent);
+  border-radius: 99px;
+}
+
+.last-action {
+  min-height: 1.35em;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.bet {
+  position: absolute;
+  bottom: -0.9rem;
+  left: 50%;
+  padding: 0 0.7rem;
+  font-weight: 700;
+  white-space: nowrap;
+  background: var(--gold);
+  border-radius: 99px;
+  transform: translateX(-50%);
+}
+
+.player.bottom .bet {
+  top: -0.9rem;
+  bottom: auto;
+}
+
+.controls {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem 1.5rem;
+  padding: 0.7rem 1.25rem 1rem;
+  background: var(--wood);
+}
+
+.turn-info {
+  flex-basis: 100%;
+  min-height: 1.5em;
+  margin: 0;
+  font-weight: 600;
+  text-align: center;
+}
+
+#timer {
+  flex-basis: 100%;
+  height: 8px;
+  accent-color: var(--accent);
+}
+
+.buttons,
+.raise {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.raise input {
+  width: 8rem;
+}
+
+@media (max-width: 760px) {
+  .lobby {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .felt {
+    grid-template:
+      'top top' auto
+      'left right' auto
+      'board board' 1fr
+      'bottom bottom' auto / minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0.6rem;
+    margin: 0.4rem;
+    padding: 0.6rem 0.5rem;
+    border-width: 6px;
+    border-radius: 28px;
+  }
+
+  .player {
+    padding: 0.35rem;
+    font-size: 0.9rem;
+  }
+
+  .player.top:not(.empty-seat),
+  .player.bottom {
+    width: 16rem;
+  }
+
+  .status {
+    font-size: 1rem;
+  }
+
+  .controls {
+    gap: 0.4rem;
+    padding: 0.4rem 0.5rem 0.6rem;
+  }
+
+  .controls .button {
+    padding: 0.5rem 0.7rem;
+  }
+
+  .raise input {
+    width: 6.5rem;
+  }
+}
+
+@media (min-width: 761px) and (max-height: 740px) {
+  .felt {
+    gap: 0.5rem;
+    margin: 0.3rem 1rem;
+    padding: 0.5rem 1rem;
+    border-width: 8px;
+  }
+}

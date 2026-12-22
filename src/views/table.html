@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tavolo · Poker Texas Hold'em</title>
+    <link rel="icon" href="/img/chips.png" />
+    <link rel="stylesheet" href="/css/style.css" />
+    <script type="module" src="/js/table.js"></script>
+  </head>
+  <body class="page-table">
+    <header class="topbar">
+      <a class="brand" href="/lobby"
+        ><img src="/img/chips.png" alt="" width="32" height="32" /><span id="table-name">Tavolo</span></a
+      >
+      <p id="table-info"></p>
+      <div class="user">
+        <a href="/rules" target="_blank">Regole</a
+        ><button id="leave" class="button quiet" type="button">Lascia il tavolo</button>
+      </div>
+    </header>
+    <main class="game">
+      <div id="felt" class="felt">
+        <div class="board">
+          <p id="status" class="status" role="status"></p>
+          <div id="community" class="cards community" aria-label="Carte comuni"></div>
+          <p id="pot" class="pot">
+            <img src="/img/chips.png" alt="" width="28" height="28" />Piatto:
+            <strong id="pot-value">0</strong>
+          </p>
+          <button id="start" class="button primary" type="button" hidden>Inizia la partita</button>
+          <button id="rematch" class="button primary" type="button" hidden>Gioca ancora</button>
+        </div>
+      </div>
+      <section class="controls" aria-label="Le tue azioni">
+        <p id="turn-info" class="turn-info"></p>
+        <progress id="timer" max="1" value="0" aria-label="Tempo rimasto"></progress>
+        <div class="buttons">
+          <button class="button" type="button" data-action="FOLD" disabled>Abbandona</button>
+          <button class="button" type="button" data-action="CHECK" disabled>Passa</button>
+          <button id="call" class="button" type="button" data-action="CALL" disabled>Vedi</button>
+          <button class="button danger" type="button" data-action="ALL_IN" disabled>All-in</button>
+        </div>
+        <form id="raise-form" class="raise">
+          <label for="raise-to">Rilancia fino a</label>
+          <input id="raise-to" type="number" step="1" required disabled />
+          <button id="raise" class="button primary" type="submit" disabled>Rilancia</button>
+        </form>
+      </section>
+    </main>
+    <dialog id="leave-dialog">
+      <form method="dialog">
+        <p>Se lasci il tavolo durante la partita perdi le fiches rimaste e non puoi rientrare.</p>
+        <menu>
+          <button class="button" value="stay" autofocus>Resta</button
+          ><button class="button danger" value="leave">Lascia il tavolo</button>
+        </menu>
+      </form>
+    </dialog>
+    <div id="message" class="message" role="alert" hidden></div>
+  </body>
+</html>

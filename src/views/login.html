@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Accesso · Poker Texas Hold'em</title>
+    <link rel="icon" href="/img/chips.png" />
+    <link rel="stylesheet" href="/css/style.css" />
+    <script type="module" src="/js/login.js"></script>
+  </head>
+  <body class="page-login">
+    <main class="login">
+      <img src="/img/chips.png" alt="" width="96" height="96" />
+      <h1>Poker Texas Hold’em</h1>
+      <p>Da 2 a 4 giocatori sulla rete locale.</p>
+      <form id="login-form" class="panel">
+        <label for="nickname">Come vuoi chiamarti?</label>
+        <input
+          id="nickname"
+          name="nickname"
+          type="text"
+          minlength="2"
+          maxlength="16"
+          autocomplete="nickname"
+          required
+          autofocus
+        />
+        <button class="button primary" type="submit">Entra</button>
+      </form>
+      <p><a href="/rules">Come si gioca</a></p>
+    </main>
+    <div id="message" class="message" role="alert" hidden></div>
+  </body>
+</html>

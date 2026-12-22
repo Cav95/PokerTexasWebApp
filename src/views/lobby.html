@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tavoli · Poker Texas Hold'em</title>
+    <link rel="icon" href="/img/chips.png" />
+    <link rel="stylesheet" href="/css/style.css" />
+    <script type="module" src="/js/lobby.js"></script>
+  </head>
+  <body class="page-lobby">
+    <header class="topbar">
+      <a class="brand" href="/lobby"
+        ><img src="/img/chips.png" alt="" width="32" height="32" />Poker Texas Hold’em</a
+      >
+      <nav><a href="/lobby">Tavoli</a><a href="/statistics">Statistiche</a><a href="/rules">Regole</a></nav>
+      <div class="user">
+        <span id="nickname"></span><button id="logout" class="button quiet" type="button" hidden>Esci</button>
+      </div>
+    </header>
+    <main class="lobby">
+      <section aria-labelledby="tables-title">
+        <h1 id="tables-title">Tavoli aperti</h1>
+        <p id="current-table" class="notice" hidden>
+          Sei seduto a un tavolo.
+          <a id="current-link" class="button primary" href="/table">Torna al tavolo</a>
+        </p>
+        <ul id="tables" class="tables"></ul>
+        <p id="no-tables" class="empty" hidden>Non ci sono tavoli aperti. Creane uno per iniziare.</p>
+      </section>
+      <section aria-labelledby="create-title">
+        <h2 id="create-title">Nuovo tavolo</h2>
+        <form id="create-form" class="panel">
+          <label for="name">Nome del tavolo</label>
+          <input id="name" name="name" type="text" minlength="2" maxlength="30" required />
+          <label for="maxPlayers">Posti</label>
+          <select id="maxPlayers" name="maxPlayers">
+            <option>2</option>
+            <option>3</option>
+            <option selected>4</option>
+          </select>
+          <label for="initialChips">Fiches iniziali</label>
+          <input
+            id="initialChips"
+            name="initialChips"
+            type="number"
+            min="1000"
+            max="1000000"
+            step="1"
+            value="5000"
+            required
+          />
+          <p class="hint">Da 1.000 a 1.000.000. La puntata minima è un decimo.</p>
+          <label for="aiDifficulty">Posti liberi</label>
+          <select id="aiDifficulty" name="aiDifficulty">
+            <option value="">Restano vuoti</option>
+            <option value="EASY" selected>CPU facile</option>
+            <option value="MEDIUM">CPU media</option>
+            <option value="HARD">CPU difficile</option>
+          </select>
+          <button class="button primary" type="submit">Crea tavolo</button>
+        </form>
+      </section>
+    </main>
+    <div id="message" class="message" role="alert" hidden></div>
+  </body>
+</html>

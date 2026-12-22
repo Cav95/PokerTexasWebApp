@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Statistiche · Poker Texas Hold'em</title>
+    <link rel="icon" href="/img/chips.png" />
+    <link rel="stylesheet" href="/css/style.css" />
+    <script type="module" src="/js/statistics.js"></script>
+  </head>
+  <body class="page-statistics">
+    <header class="topbar">
+      <a class="brand" href="/lobby"
+        ><img src="/img/chips.png" alt="" width="32" height="32" />Poker Texas Hold’em</a
+      >
+      <nav><a href="/lobby">Tavoli</a><a href="/statistics">Statistiche</a><a href="/rules">Regole</a></nav>
+      <div class="user">
+        <span id="nickname"></span><button id="logout" class="button quiet" type="button" hidden>Esci</button>
+      </div>
+    </header>
+    <main class="narrow">
+      <h1>Le tue statistiche</h1>
+      <dl id="statistics" class="statistics panel"></dl>
+      <p class="hint">
+        Sono legate al nickname: chi usa lo stesso nome dopo di te continua queste statistiche.
+      </p>
+      <button id="reset" class="button danger" type="button">Azzera</button>
+    </main>
+    <dialog id="reset-dialog">
+      <form method="dialog">
+        <p>Azzerare tutte le statistiche? Non si possono recuperare.</p>
+        <menu>
+          <button class="button" value="cancel" autofocus>Annulla</button
+          ><button class="button danger" value="reset">Azzera</button>
+        </menu>
+      </form>
+    </dialog>
+    <div id="message" class="message" role="alert" hidden></div>
+  </body>
+</html>
